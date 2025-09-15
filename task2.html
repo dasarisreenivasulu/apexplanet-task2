@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Project</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navigation using Flexbox */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #6200ea;
+      color: #fff;
+      padding: 15px 30px;
+    }
+    nav h1 {
+      font-size: 1.5rem;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Grid Layout */
+    .container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .content, .sidebar {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Contact Form */
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    form label {
+      margin: 8px 0 4px;
+    }
+    form input, form textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    form button {
+      padding: 10px;
+      background: #6200ea;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #4500b5;
+    }
+
+    /* To-Do List */
+    .todo {
+      margin-top: 20px;
+    }
+    .todo input {
+      width: 70%;
+      padding: 8px;
+    }
+    .todo button {
+      padding: 8px 12px;
+      margin-left: 5px;
+      background: #03dac6;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .todo ul {
+      list-style: none;
+      margin-top: 10px;
+    }
+    .todo ul li {
+      padding: 8px;
+      background: #f1f1f1;
+      border-radius: 6px;
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .todo ul li button {
+      background: red;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <h1>My Learning Project</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#todo">To-Do</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+      <h2 id="contact">Contact Form</h2>
+      <form id="contactForm">
+        <label for="name">Name*</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label for="email">Email*</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Write something..."></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+      <p id="formMsg" style="color:red; margin-top:10px;"></p>
+    </div>
+
+    <div class="sidebar">
+      <h2 id="todo">To-Do List</h2>
+      <div class="todo">
+        <input type="text" id="taskInput" placeholder="Add new task">
+        <button onclick="addTask()">Add</button>
+        <ul id="taskList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Form Validation
+    const form = document.getElementById("contactForm");
+    const formMsg = document.getElementById("formMsg");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if(name === "" || email === "") {
+        formMsg.textContent = "Please fill out required fields.";
+      } else if(!email.match(emailPattern)) {
+        formMsg.textContent = "Enter a valid email address.";
+      } else {
+        formMsg.style.color = "green";
+        formMsg.textContent = "Form submitted successfully!";
+        form.reset();
+      }
+    });
+
+    // To-Do List
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+      const taskList = document.getElementById("taskList");
+      const taskText = taskInput.value.trim();
+
+      if(taskText === "") return;
+
+      const li = document.createElement("li");
+      li.innerHTML = `${taskText} <button onclick="removeTask(this)">X</button>`;
+      taskList.appendChild(li);
+      taskInput.value = "";
+    }
+
+    function removeTask(button) {
+      const li = button.parentElement;
+      li.remove();
+    }
+  </script>
+</body>
+</html>
